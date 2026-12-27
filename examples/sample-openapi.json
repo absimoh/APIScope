@@ -1,0 +1,56 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sample Training API",
+    "version": "1.0.0",
+    "description": "A fictional API specification for local APIScope testing."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Service is healthy"
+          }
+        }
+      }
+    },
+    "/profile": {
+      "get": {
+        "summary": "Get current profile",
+        "responses": {
+          "200": {
+            "description": "Profile returned"
+          }
+        }
+      }
+    },
+    "/session": {
+      "post": {
+        "summary": "Create a session",
+        "parameters": [
+          {
+            "name": "api_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session created"
+          }
+        }
+      }
+    }
+  }
+}
